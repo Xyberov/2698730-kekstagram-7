@@ -20,7 +20,15 @@ const createPictureElement = (picture) => {
   return pictureElement;
 };
 
+const clearPictures = () => {
+  picturesContainerElement.querySelectorAll('.picture').forEach((pictureElement) => {
+    pictureElement.remove();
+  });
+};
+
 const renderPictures = (pictures) => {
+  clearPictures();
+
   const fragment = document.createDocumentFragment();
 
   pictures.forEach((picture) => {
