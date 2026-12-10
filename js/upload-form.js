@@ -163,11 +163,13 @@ const showPreview = (file) => {
   });
 };
 
-uploadInputElement.addEventListener('change', () => {
+const onUploadInputChange = () => {
   const file = uploadInputElement.files[0];
 
   if (file && isImageFile(file)) {
     showPreview(file);
     openUploadForm();
   }
-});
+};
+
+uploadInputElement.addEventListener('change', onUploadInputChange);
